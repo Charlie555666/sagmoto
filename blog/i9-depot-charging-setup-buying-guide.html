@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Depot charging planning for the SAGMOTO i9 tractor: duty-cycle modelling, AC versus DC charging, grid capacity, load balancing, safety and staged rollout.">
+    <meta name="keywords" content="SAGMOTO i9, depot charging, electric tractor infrastructure, 131 kWh LFP, grid connection, port drayage">
+    <meta property="og:title" content="Setting Up Depot Charging for the SAGMOTO i9: Importer's Planning Guide">
+    <meta property="og:description" content="Depot charging planning for the SAGMOTO i9 tractor: duty-cycle modelling, AC versus DC charging, grid capacity, load balancing, safety and staged rollout.">
+    <meta property="og:image" content="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="geo.region" content="CN"/>
+    <meta name="geo.placename" content="Xi'an, Shaanxi, China"/>
+    <meta name="geo.position" content="34.3416;108.9398"/>
+    <link rel="canonical" href="https://sagmoto-trucks.com/blog/i9-depot-charging-setup-buying-guide.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="icon" href="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <title>Setting Up Depot Charging for the SAGMOTO i9: Importer's Planning Guide | SAGMOTO Blog</title>
+    <style>
+        .article-container { max-width: 800px; margin: 80px auto 40px; padding: 0 20px; }
+        .article-header { margin-bottom: 40px; }
+        .article-header h1 { font-size: 32px; font-weight: 700; color: #1a1a2e; line-height: 1.3; margin-bottom: 16px; }
+        .article-meta { font-size: 13px; color: #999; display: flex; gap: 16px; flex-wrap: wrap; }
+        .article-body { font-size: 16px; line-height: 1.8; color: #333; }
+        .article-body h2 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #f0f2f5; }
+        .article-body h3 { font-size: 20px; font-weight: 600; color: #333; margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 16px; }
+        .article-body ul, .article-body ol { margin: 12px 0 20px 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .article-body table th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+        .article-body table td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; }
+        .article-body table tr:nth-child(even) td { background: #f9fafb; }
+        .article-cta { background: #0f3460; color: #fff; padding: 32px; border-radius: 12px; text-align: center; margin: 40px 0; }
+        .article-cta h3 { color: #fff; margin-bottom: 12px; font-size: 20px; }
+        .article-cta p { color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+        .article-cta a { display: inline-block; background: #fff; color: #0f3460; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+        .key-point { background: #f0f4ff; border-left: 4px solid #0f3460; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 24px; } .article-body { font-size: 15px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org", "@type": "Article",
+      "headline": "Setting Up Depot Charging for the SAGMOTO i9: Importer's Planning Guide", "description": "Depot charging planning for the SAGMOTO i9 tractor: duty-cycle modelling, AC versus DC charging, grid capacity, load balancing, safety and staged rollout.",
+      "author": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "url": "https://sagmoto-trucks.com/" },
+      "publisher": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "logo": { "@type": "ImageObject", "url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png" } },
+      "datePublished": "2026-12-03", "dateModified": "2026-12-03",
+      "mainEntityOfPage": { "@type": "WebPage", "id": "https://sagmoto-trucks.com/blog/i9-depot-charging-setup-buying-guide.html" }
+    }
+    </script>
+</head>
+<body>
+<div class="e_container-2 transparent">
+    <div class="header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png" alt="SAGMOTO" class="logo-dark" loading="lazy">
+                <img src="../images/sagmoto-original/45799ffa-90f5-4dc5-8fc1-f0dd10445b52.png" alt="SAGMOTO" class="logo-light" loading="lazy">
+            </a>
+        </div>
+        <div class="mobile-toggle"><span></span><span></span><span></span></div>
+        <ul class="main-nav">
+            <li><a href="../products.html">PRODUCTS</a></li>
+            <li><a href="javascript:;">APPLICATIONS</a></li>
+            <li><a href="../service.html">SERVICES</a></li>
+            <li><a href="index.html" style="font-weight:700;color:#0f3460;">BLOG</a></li>
+            <li><a href="../news_list/81163.html">NEWS</a></li>
+            <li><a href="../about.html">ABOUT US</a></li>
+        </ul>
+    </div>
+</div>
+<div class="article-container">
+    <div class="article-header">
+        <h1>Setting Up Depot Charging for the SAGMOTO i9: Importer's Planning Guide</h1>
+        <div class="article-meta"><span>2026-12-03</span><span>Buying Guide</span><span>10 min read</span></div>
+    </div>
+    <div class="article-body">
+<p>Electric tractors arrive with a battery and a motor, but they leave the depot only if the charging infrastructure is ready. For importers bringing in the SAGMOTO i9 4x2 electric tractor, the truck is often the easy part of the project. Delays come from grid capacity, charger lead times and a duty cycle that was never modelled against available charging windows. This planning guide covers the infrastructure decisions that must be settled around a 280 kW permanent magnet synchronous motor, a 131 kWh LFP battery and a single-speed driveline used in port drayage and short haul work.</p>
+
+<h2>Model the Duty Cycle Before Anything Else</h2>
+<p>Start with the route, not the charger. Record the kilometres per day, the number of moves, the payload on each leg, the dwell time at the quay and the time the tractor actually spends parked at the depot. Port drayage is stop-start work, so regenerative braking returns a useful share of the energy spent accelerating a loaded trailer.</p>
+<p>Build a simple energy budget from those figures. Multiply distance by an indicative consumption figure, then add auxiliary loads for cooling, lighting and the air compressor. Compare the result with usable battery energy rather than nameplate capacity, because the battery management system holds a reserve at both ends of the state-of-charge range.</p>
+
+<h2>Does 131 kWh Cover the Daily Loop?</h2>
+<p>The i9 carries a 131 kWh LFP pack. On a short drayage loop with frequent stops and a loaded return, that energy can cover a full shift, especially when regeneration recovers braking energy. On a longer regional run at sustained highway speed, the same pack will need a midday top-up or a second vehicle.</p>
+<p>Battery capacity also fades slowly with cycles and calendar time. A planning margin of roughly fifteen to twenty percent above the modelled daily need is a sensible starting point, to be refined with real consumption data after the pilot. Hot climates and heavy air-conditioning use eat into that margin.</p>
+<p>Decide what happens if a charge is missed. A depot with two tractors can cover one another; a single tractor on a fixed customer window cannot. The answer sets whether overnight charging alone is acceptable or whether opportunity charging is worth the extra hardware.</p>
+
+<h2>AC Overnight or DC Opportunity Charging</h2>
+<p>AC charging uses the vehicle's onboard converter and is normally installed at the depot for an overnight window. It is cheaper to buy and easier on the grid because the load is moderate and spread over many hours. For a tractor parked from evening to morning, AC usually covers the daily energy with no complication.</p>
+<p>DC charging feeds the battery directly through an off-board cabinet and can replace a large share of energy during a driver break. It demands a much bigger connection, a dedicated transformer and a robust cable route. DC makes sense when the truck must run two shifts or when the route exceeds the overnight window.</p>
+<p>Many depots end up with both: AC at the home base for the normal cycle and one DC unit for recovery. Sizing that mix carefully avoids paying for peak power that is used only a few times a month.</p>
+
+<div class="key-point"><strong>Key point:</strong> Charging hardware follows the duty cycle, not the other way around. Confirm the daily energy need and the parked window first, then choose between overnight AC and opportunity DC.</div>
+
+<h2>Grid Connection and the Utility Conversation</h2>
+<p>The connection to the grid is the longest lead item in most electric truck projects. Utility upgrade work can take longer than the delivery of the tractors themselves, particularly where a new transformer or a dedicated feeder is required. Open the conversation with the utility as soon as the site is chosen.</p>
+<p>Provide the utility with the planned charger count, the maximum simultaneous demand and the expected daily energy. Ask what capacity is available today and what an upgrade would cost and take. A site with an existing industrial supply may be ready in weeks; a greenfield yard may need a new substation.</p>
+<p>Request the tariff structure in writing. Demand charges, time-of-use rates and connection fees can change the operating cost more than the price of the chargers. An off-peak tariff linked to overnight charging can make AC the clear economic winner.</p>
+
+<h2>Charge Management Across Several Trucks</h2>
+<p>Once more than one tractor charges at the same site, unmanaged demand becomes expensive. A depot controller can cap the total draw, stagger start times and shift energy into cheaper tariff windows. The hardware is modest compared with a grid upgrade and protects the site from a simultaneous peak.</p>
+<p>Set charging priorities by departure time rather than by state of charge alone. A truck leaving at dawn should fill first; one on a late shift can accept a slower rate. Give the fleet manager a simple display of state of charge, charge rate and estimated finish time.</p>
+<p>Plan for growth. Cable ducts, switchgear space and transformer pads are cheap to oversize at construction and expensive to expand later. A depot built for two tractors should at least reserve the physical space for four.</p>
+
+<h2>Connectors, Cables and Siting</h2>
+<p>Confirm the connector standard required in the destination market before ordering chargers or cables. Standards differ between regions, and an otherwise sound installation is useless if the vehicle inlet and the charger plug do not match. The same check applies to the cable rating and the length needed to reach every parking position.</p>
+<p>Place chargers where the tractor can park squarely without reversing across traffic. Protect pedestals with bollards, keep cable management overhead or retractable, and leave room for a driver to handle a heavy connector in the rain. Shade and a drained pad improve both safety and equipment life.</p>
+
+<h2>Earthing and Electrical Safety</h2>
+<p>A depot charger is a high-power electrical installation and should be designed by a qualified electrician under local rules. Earthing, residual current protection, isolation points and emergency stop buttons are not optional extras. Document the test regime and keep the results with the site file.</p>
+<p>Train drivers on the connection sequence and on what to do if a connector is damaged or a cable is wet. Establish a simple rule: any fault is reported and the unit is tagged out, not worked around. Water, mud and metal dust are normal in a yard, so inspect plugs and sockets on a fixed schedule.</p>
+
+<h2>Battery Thermal Management in Hot Climates</h2>
+<p>LFP cells tolerate heat better than some chemistries, but the pack still uses thermal management to stay in its working window. In a hot port environment the cooling system draws power from the battery, which reduces the energy available for work. Account for that parasitic load in the duty-cycle model.</p>
+<p>Charging late at night, when ambient temperature is lower, reduces thermal stress and can cut the energy used for battery cooling. Where the tractor is parked under shade, the benefit is larger. Avoid scheduling a fast charge immediately after a hard loaded run if the pack is still warm.</p>
+
+<h2>Charge-Time Maths</h2>
+<p>Charge time is energy divided by power, with a taper near the top of the state-of-charge range. At an effective twenty kilowatts, a 131 kWh pack needs roughly six to seven hours for a full replenishment, which fits an overnight window. At sixty kilowatts DC, the bulk of the energy arrives in a little over two hours, with the final portion slower.</p>
+<p>These figures are illustrative and should be replaced with the actual charger rating and the vehicle's accepted charge curve. Real depots rarely charge from empty to full every night; a partial top-up is faster because the high state-of-charge taper is avoided.</p>
+<p>Build the schedule around departure times. If six tractors leave between five and seven in the morning, a staged start prevents six chargers from drawing peak power at once and still delivers a full pack to each driver.</p>
+
+<h2>The Cost Model: Electricity Versus Diesel</h2>
+<p>Compare energy cost per kilometre rather than the price of a kilowatt-hour alone. Electricity is usually cheaper than diesel for the same work, and an electric driveline removes engine oil, filters and several wear items. The saving is reduced by charger hardware, connection fees and any demand charge.</p>
+<p>Confirm the local tariff before committing. Industrial rates, off-peak discounts and demand charges vary widely, and a figure used in a feasibility study is not a contracted price. Put the utility's written tariff into the model and test the result at both the current and the proposed connection capacity.</p>
+<p>Include maintenance and tyre wear in the comparison. Regenerative braking reduces service brake wear, while the battery mass can increase tyre load. A five-year view that includes residual value and downtime gives a more honest picture than a simple fuel-saving calculation.</p>
+
+<h2>A Staged Rollout Plan</h2>
+<p>Begin with one or two tractors and a single charging bay. Run the real route for several weeks and log energy use, charge times, dwell patterns and any driver complaints. That data replaces assumptions and tells you whether the chosen hardware is correctly sized.</p>
+<p>Use the pilot to test the utility tariff and the depot controller settings. Confirm that the warehouse and quay staff understand the cable routine and that the fault-reporting process works. Fix small problems before adding more vehicles.</p>
+<p>Only then expand the fleet in step with grid capacity. Each stage should have a clear dependency: chargers installed, connection energised, staff trained and consumption verified. Buyers comparing the wider electric range can read our <a href="../new-energy.html">SAGMOTO new energy electric trucks</a> overview.</p>
+
+<table>
+<tr><th>Charging option</th><th>Depot requirement</th><th>Indicative cost band</th></tr>
+<tr><td>Single-phase AC overnight</td><td>Standard supply, one bay, low demand</td><td>Lowest hardware cost</td></tr>
+<tr><td>Three-phase AC overnight</td><td>Industrial supply, multiple bays</td><td>Low to moderate hardware cost</td></tr>
+<tr><td>DC opportunity charging</td><td>High-capacity connection, transformer, cooled cabinet</td><td>High hardware and connection cost</td></tr>
+<tr><td>Mixed AC and DC</td><td>Load controller and spare feeder capacity</td><td>Moderate to high combined cost</td></tr>
+<tr><td>Shared depot controller</td><td>Switchgear, metering, scheduling software</td><td>Moderate, offsets peak charges</td></tr>
+</table>
+
+<table>
+<tr><th>Rollout stage</th><th>Action</th><th>Dependency</th></tr>
+<tr><td>Stage one</td><td>Model route, energy and parked window</td><td>Accurate duty-cycle data</td></tr>
+<tr><td>Stage two</td><td>Confirm grid capacity and tariff in writing</td><td>Utility response and site survey</td></tr>
+<tr><td>Stage three</td><td>Install one AC bay and energise supply</td><td>Qualified electrical contractor</td></tr>
+<tr><td>Stage four</td><td>Pilot one or two i9 tractors and log data</td><td>Charger commissioned, drivers trained</td></tr>
+<tr><td>Stage five</td><td>Add bays and tractors in measured steps</td><td>Verified consumption and spare capacity</td></tr>
+</table>
+
+<div class="key-point"><strong>Key point:</strong> Grid connection lead time, not truck delivery, usually sets the project schedule. Start the utility conversation early, and use a small pilot to replace energy assumptions with measured data.</div>
+
+<p>Charging infrastructure rewards patience and measurement. Define the work, secure the connection, install only what the first stage needs and expand on evidence. Done in that order, the i9 becomes a dependable drayage tractor rather than a vehicle waiting for a power supply.</p>
+    </div>
+    <div class="article-cta">
+        <h3>What does your drayage loop look like?</h3>
+        <p>Send us the daily kilometres, payload, dwell time and parked window at your depot. We will reply with an i9 energy estimate and a charging-planning checklist.</p>
+        <a href="https://wa.me/8615319431311">Chat on WhatsApp</a>
+    </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-main">
+            <div class="footer-col"><h3>PRODUCTS</h3><ul><li><a href="../products.html?cat=light">Light Duty</a></li><li><a href="../products.html?cat=medium">Medium Duty</a></li><li><a href="../products.html?cat=heavy">Heavy Duty</a></li><li><a href="../products.html?cat=offroad">Off-road</a></li></ul></div>
+            <div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="index.html">Blog</a></li><li><a href="../news_list/81163.html">News</a></li><li><a href="../video_list.html">Videos</a></li></ul></div>
+            <div class="footer-col footer-contact"><h3>CONTACT US</h3><p class="hotline-number">+86 15319431311</p><p class="footer-email">sales@fenghan-trade.com</p></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copyright"><p>&copy;2026 Shaanxi Fenghan Trading Co., Ltd</p><p style="margin-top:6px;font-size:12px;">&#127760; Our Network: <a href="https://fenghan-trade.com/" target="_blank" rel="noopener" style="color:#C89B3C;">Fenghan Trade (SHACMAN/SAGMOTO)</a> &middot; <a href="https://dongfengevtrucks.com/" target="_blank" rel="noopener" style="color:#C89B3C;">EV Trucks — Dongfeng Electric</a></p></div></div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/whatsapp-float.js" async></script>
+</body>
+</html>
