@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="X9 dual-mass flywheel deep dive: torsional orders at 2,550 Nm, arc springs, resonance shifting, AMT input shaft protection, grease life and diagnosis.">
+    <meta name="keywords" content="SAGMOTO X9, dual-mass flywheel, torsional damping, arc springs, WP13, gearbox rattle">
+    <meta property="og:title" content="X9 Dual-Mass Flywheel: Torsional Control on a 550 HP Weichai WP13">
+    <meta property="og:description" content="X9 dual-mass flywheel deep dive: torsional orders at 2,550 Nm, arc springs, resonance shifting, AMT input shaft protection, grease life and diagnosis.">
+    <meta property="og:image" content="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="geo.region" content="CN"/>
+    <meta name="geo.placename" content="Xi'an, Shaanxi, China"/>
+    <meta name="geo.position" content="34.3416;108.9398"/>
+    <link rel="canonical" href="https://sagmoto-trucks.com/blog/x9-flywheel-dual-mass-deep-dive.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="icon" href="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <title>X9 Dual-Mass Flywheel: Torsional Control on a 550 HP Weichai WP13 | SAGMOTO Blog</title>
+    <style>
+        .article-container { max-width: 800px; margin: 80px auto 40px; padding: 0 20px; }
+        .article-header { margin-bottom: 40px; }
+        .article-header h1 { font-size: 32px; font-weight: 700; color: #1a1a2e; line-height: 1.3; margin-bottom: 16px; }
+        .article-meta { font-size: 13px; color: #999; display: flex; gap: 16px; flex-wrap: wrap; }
+        .article-body { font-size: 16px; line-height: 1.8; color: #333; }
+        .article-body h2 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #f0f2f5; }
+        .article-body h3 { font-size: 20px; font-weight: 600; color: #333; margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 16px; }
+        .article-body ul, .article-body ol { margin: 12px 0 20px 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .article-body table th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+        .article-body table td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; }
+        .article-body table tr:nth-child(even) td { background: #f9fafb; }
+        .article-cta { background: #0f3460; color: #fff; padding: 32px; border-radius: 12px; text-align: center; margin: 40px 0; }
+        .article-cta h3 { color: #fff; margin-bottom: 12px; font-size: 20px; }
+        .article-cta p { color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+        .article-cta a { display: inline-block; background: #fff; color: #0f3460; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+        .key-point { background: #f0f4ff; border-left: 4px solid #0f3460; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 24px; } .article-body { font-size: 15px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org", "@type": "Article",
+      "headline": "X9 Dual-Mass Flywheel: Torsional Control on a 550 HP Weichai WP13", "description": "X9 dual-mass flywheel deep dive: torsional orders at 2,550 Nm, arc springs, resonance shifting, AMT input shaft protection, grease life and diagnosis.",
+      "author": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "url": "https://sagmoto-trucks.com/" },
+      "publisher": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "logo": { "@type": "ImageObject", "url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png" } },
+      "datePublished": "2026-12-04", "dateModified": "2026-12-04",
+      "mainEntityOfPage": { "@type": "WebPage", "id": "https://sagmoto-trucks.com/blog/x9-flywheel-dual-mass-deep-dive.html" }
+    }
+    </script>
+</head>
+<body>
+<div class="e_container-2 transparent">
+    <div class="header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png" alt="SAGMOTO" class="logo-dark" loading="lazy">
+                <img src="../images/sagmoto-original/45799ffa-90f5-4dc5-8fc1-f0dd10445b52.png" alt="SAGMOTO" class="logo-light" loading="lazy">
+            </a>
+        </div>
+        <div class="mobile-toggle"><span></span><span></span><span></span></div>
+        <ul class="main-nav">
+            <li><a href="../products.html">PRODUCTS</a></li>
+            <li><a href="javascript:;">APPLICATIONS</a></li>
+            <li><a href="../service.html">SERVICES</a></li>
+            <li><a href="index.html" style="font-weight:700;color:#0f3460;">BLOG</a></li>
+            <li><a href="../news_list/81163.html">NEWS</a></li>
+            <li><a href="../about.html">ABOUT US</a></li>
+        </ul>
+    </div>
+</div>
+<div class="article-container">
+    <div class="article-header">
+        <h1>X9 Dual-Mass Flywheel: Torsional Control on a 550 HP Weichai WP13</h1>
+        <div class="article-meta"><span>2026-12-04</span><span>Product Deep Dive</span><span>10 min read</span></div>
+    </div>
+    <div class="article-body">
+<p>The dual-mass flywheel on the SAGMOTO X9 is not simply a heavier version of the disc that sits behind a smaller engine. The X9 is a 6x4 flagship tractor built around the Weichai WP13 at 550 HP and 2,550 Nm, coupled to a twelve-speed gearbox or an automated manual variant and aimed at gross combinations around 49 tonnes. At that torque level the crankshaft does not turn smoothly between power strokes; it accelerates and decelerates slightly with each cylinder firing. The flywheel's job is to stop those fluctuations from reaching the gearbox. This article examines the component as a torsional control system: why the orders exist, how two masses and arc springs shift resonance, what protection the arrangement buys the transmission, and how the system announces the end of its grease life.</p>
+
+<h2>Why an inline-six at 2,550 Nm twists the crankshaft</h2>
+<p>A four-stroke six-cylinder delivers one power stroke every 120 degrees of crankshaft rotation, and each stroke applies a sharp impulse to the crank throws. Between impulses the crank slows as the driveline load takes energy out. The result is a small cyclic speed variation superimposed on mean rotation, and its dominant order is tied to cylinder count and firing frequency. At idle and at low engine speed the variation is proportionally large because there is little rotational inertia to smooth it and the firing impulses are widely spaced in time. Torque multiplication through the gearbox amplifies the effect downstream: a fluctuation that is modest at the crank becomes a pronounced torsional oscillation at the gearbox input when a low gear is engaged. The dual-mass flywheel exists to absorb that fluctuation before it becomes gear rattle.</p>
+
+<h2>What the two masses actually do</h2>
+<p>A conventional single-mass flywheel is a thick steel disc bolted rigidly to the crankshaft flange. It stores rotational energy and presents a smooth friction face to the clutch, but it transmits every crank fluctuation straight into the driven plate. A dual-mass flywheel splits the function in two. The primary mass is bolted to the crank and carries the starter ring gear; the secondary mass carries the clutch friction surface and connects to the gearbox input shaft through the clutch disc. Between them sits a ring of arc-shaped springs, usually grease-packed, together with a friction control device that resists relative rotation. The primary mass follows the crank's irregular rotation. The secondary mass, driven through the springs, sees a much smoother torque. The clutch and gearbox therefore receive a filtered version of engine output rather than the raw impulses.</p>
+
+<h2>Arc springs and the friction control element</h2>
+<p>The springs are not ordinary coil springs. Arc springs sit in curved channels around the flywheel axis and work in compression along an arc, which lets a long, soft spring fit inside a compact diameter. Their rate determines how much relative angle the two masses need before torque passes through, and their travel sets how much fluctuation can be absorbed. Preload matters too: a spring pack with too little preload allows clatter at light load, while excessive preload makes the assembly behave almost like a rigid disc. The friction element, often a sliding ring or wedge plate, adds hysteresis. It dissipates a small amount of energy each time the masses move relative to one another, preventing the spring pack from oscillating freely at its own natural frequency.</p>
+
+<h2>Moving the resonance below idle</h2>
+<p>Every spring-mass pair has a natural frequency. If that frequency coincides with an engine order used in normal driving, the relative rotation between the masses grows large and the system amplifies instead of isolating. The design task is to place that resonance below the engine's idle speed, so the truck passes through it only during cranking and shut-down and spends its working life above it, where isolation is effective. The Weichai WP13 idles at a speed chosen for smooth combustion and accessory drive, and the flywheel's spring rate and inertia are matched to that figure. This is why dual-mass units are engine-specific: the same spring pack cannot serve a low-idle engine and a high-idle one.</p>
+
+<table>
+<tr><th>Flywheel subsystem</th><th>Function</th><th>Failure sign</th></tr>
+<tr><td>Primary mass and ring gear</td><td>Bolts to the crank and follows its speed variation</td><td>Loose bolts, crank sensor faults and a rhythmic knock</td></tr>
+<tr><td>Secondary mass</td><td>Carries the clutch friction face to the gearbox</td><td>Heat checking, scoring and harsh take-up</td></tr>
+<tr><td>Arc spring pack</td><td>Absorbs low-frequency torsional fluctuation</td><td>Dry rattle at idle and excessive angular travel</td></tr>
+<tr><td>Friction control ring</td><td>Adds hysteresis so the springs cannot free-oscillate</td><td>Rattle that changes when the clutch pedal is moved</td></tr>
+<tr><td>Grease charge and seals</td><td>Lubricates sliding surfaces over the service life</td><td>Increasing noise as the lubricant breaks down</td></tr>
+<tr><td>Bearing and guide</td><td>Locates the secondary mass on the primary</td><td>Face runout and vibration through the driveline</td></tr>
+</table>
+
+<div class="key-point"><strong>Key point:</strong> A dual-mass flywheel is tuned to one engine's idle speed and firing order. Matching by part number matters more than matching by outside diameter, because the spring calibration decides where the resonance sits.</div>
+
+<h2>What the gearbox and input shaft gain</h2>
+<p>The immediate beneficiary of the filtering is the twelve-speed gearbox. Without a dual-mass flywheel, cyclic torque would repeatedly load and unload the teeth of the input gear, the synchromesh cones and the splines that connect the clutch disc to the input shaft. That repeated reversal is heard as rattle at idle with the gearbox in neutral, and it accelerates wear at precisely the surfaces a gearbox can least afford to lose. An automated manual gearbox is especially sensitive because its actuator shifts to a schedule and expects a predictable input speed; torsional noise can confuse speed sensing and make low-speed shifts less clean. The flywheel also reduces the shock when the clutch takes up drive, spreading engagement over a small angular travel instead of delivering it as a step.</p>
+
+<h2>Rotational damping is not suspension damping</h2>
+<p>It is worth separating two ideas that are often confused in fleet conversations. A shock absorber at an axle controls vertical motion: it resists the wheel moving up and down relative to the frame, dissipating energy as heat in hydraulic fluid. A dual-mass flywheel controls rotational motion: it resists one disc moving ahead of or behind another around the crankshaft axis. The directions, the frequencies and the failure modes are entirely different. A worn suspension damper produces bounce and uneven tyre wear; an exhausted dual-mass flywheel produces rattle, harsh engagement and driveline shunt. Both are called dampers in casual workshop language, but only one has anything to do with the crankshaft.</p>
+
+<h2>How the clutch disc damper fits in</h2>
+<p>The clutch disc itself carries a smaller torsional damper, usually a set of coil springs around the hub. It is easy to assume this makes the flywheel redundant, but the two devices work at different amplitudes and frequencies. The disc damper handles the remaining smaller oscillations and smooths engagement at the friction face; it has limited angular travel because it must fit inside the clutch assembly. The dual-mass flywheel handles the large, low-frequency crank fluctuation that the disc cannot absorb without excessive travel. The pair is designed together, and the calibration of one affects the load seen by the other. When a clutch is renewed on a high-torque tractor, matching the disc specification to the flywheel matters as much as matching diameter and spline count.</p>
+
+<h2>Hot climates, lugging and repeated starts</h2>
+<p>Operating conditions decide how quickly the grease inside the flywheel degrades. A tractor that lugs at low engine speed under high load asks the arc springs to work through a large relative angle for long periods, generating heat at the sliding friction surfaces. Hot ambient temperatures reduce the margin further, and the enclosed assembly has limited opportunity to shed that heat. Port and construction duty, with repeated starts and long idle periods, is another demanding case: each start drives the assembly through the resonance region below idle, and each idle hour cycles the springs at an amplitude that a highway tractor rarely sees.</p>
+
+<h2>Recognising the end of the grease life</h2>
+<p>The failure pattern is gradual. The first sign is often a change in idle noise: a dry knock or rattle from the flywheel housing that appears when the engine is cold and either fades or changes as the engine warms. Because the clutch pedal alters the load path, the noise may diminish when the pedal is depressed, which is a useful clue. Later, take-up becomes abrupt and the driver notices a shunt as drive is engaged. Excess angular free play between the two masses, measured with the engine stopped, confirms that the arc springs or their retainers have worn. Heat checking on the friction face of the secondary mass is another indicator, and crank-position relearn faults can appear if the toothed ring the sensor reads has moved relative to the crank. Runout measurement separates a flywheel problem from a clutch cover problem, because excessive face runout produces a different pattern of vibration.</p>
+
+<table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Check to perform</th></tr>
+<tr><td>Dry rattle at cold idle</td><td>Degraded grease or a worn friction control ring</td><td>Compare noise with the clutch pedal up and down</td></tr>
+<tr><td>Harsh, abrupt take-up</td><td>Excessive angular travel in the arc springs</td><td>Measure relative free play with the engine stopped</td></tr>
+<tr><td>Vibration during engagement</td><td>Face runout on the secondary mass</td><td>Indicator check on the clutch friction surface</td></tr>
+<tr><td>Crank position relearn fault</td><td>Ring gear movement relative to the crank</td><td>Inspect teeth and verify the reference mark</td></tr>
+<tr><td>Knock that follows engine speed</td><td>Loose primary mounting or a bearing fault</td><td>Check bolt torque and support bearing condition</td></tr>
+</table>
+
+<div class="key-point"><strong>Key point:</strong> Diagnosis combines an angular-travel check, a cold-start noise comparison and a face runout reading. No single observation proves a failed flywheel, and two of them together usually do.</div>
+
+<h2>Why replacement is a gearbox-out decision</h2>
+<p>On the X9 layout the dual-mass flywheel is accessed only after the gearbox is removed. That makes the labour content substantial, and it is the reason most operators replace the clutch assembly at the same time rather than paying for the same disassembly twice. The decision should be based on measurement rather than on noise alone: angular travel, face runout, friction surface condition and the presence of metal debris in the housing all feed into it. A unit that is merely noisy when cold but within its specified travel may still have useful life, whereas one with visible heat checking and excessive free play should not be refitted. Because the assembly is engine-specific, the replacement part must match the crank bolt pattern, ring gear tooth count and spring calibration of the original.</p>
+
+<p>The dual-mass flywheel is the component that lets a high-torque diesel and a twelve-speed gearbox coexist without the transmission absorbing every crank impulse. Operators reviewing tractor specifications can see how the X9 fits into the wider <a href="../qyc.html">SAGMOTO tractor trucks prime mover</a> range before choosing a gearbox and flywheel combination for their routes.</p>
+    </div>
+    <div class="article-cta">
+        <h3>Need to match a flywheel to a high-torque tractor?</h3>
+        <p>Send us your engine rating, gearbox type, clutch history and the symptoms you have recorded. We will reply with the correct flywheel specification and the checks worth doing before teardown.</p>
+        <a href="https://wa.me/8615319431311">Chat on WhatsApp</a>
+    </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-main">
+            <div class="footer-col"><h3>PRODUCTS</h3><ul><li><a href="../products.html?cat=light">Light Duty</a></li><li><a href="../products.html?cat=medium">Medium Duty</a></li><li><a href="../products.html?cat=heavy">Heavy Duty</a></li><li><a href="../products.html?cat=offroad">Off-road</a></li></ul></div>
+            <div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="index.html">Blog</a></li><li><a href="../news_list/81163.html">News</a></li><li><a href="../video_list.html">Videos</a></li></ul></div>
+            <div class="footer-col footer-contact"><h3>CONTACT US</h3><p class="hotline-number">+86 15319431311</p><p class="footer-email">sales@fenghan-trade.com</p></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copyright"><p>&copy;2026 Shaanxi Fenghan Trading Co., Ltd</p><p style="margin-top:6px;font-size:12px;">&#127760; Our Network: <a href="https://fenghan-trade.com/" target="_blank" rel="noopener" style="color:#C89B3C;">Fenghan Trade (SHACMAN/SAGMOTO)</a> &middot; <a href="https://dongfengevtrucks.com/" target="_blank" rel="noopener" style="color:#C89B3C;">EV Trucks — Dongfeng Electric</a></p></div></div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/whatsapp-float.js" async></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="i5 electric cab climate deep dive: high-voltage scroll compressor, heat pump versus PTC, HVAC draw on a 100 kWh pack, and preconditioning trade-offs.">
+    <meta name="keywords" content="SAGMOTO i5, electric AC compressor, heat pump, PTC heater, 100 kWh LFP, range impact">
+    <meta property="og:title" content="i5 Electric AC Compressor and Heat Pump: Range Cost on a 100 kWh Truck">
+    <meta property="og:description" content="i5 electric cab climate deep dive: high-voltage scroll compressor, heat pump versus PTC, HVAC draw on a 100 kWh pack, and preconditioning trade-offs.">
+    <meta property="og:image" content="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="geo.region" content="CN"/>
+    <meta name="geo.placename" content="Xi'an, Shaanxi, China"/>
+    <meta name="geo.position" content="34.3416;108.9398"/>
+    <link rel="canonical" href="https://sagmoto-trucks.com/blog/i5-electric-ac-compressor-heat-pump-deep-dive.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="icon" href="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <title>i5 Electric AC Compressor and Heat Pump: Range Cost on a 100 kWh Truck | SAGMOTO Blog</title>
+    <style>
+        .article-container { max-width: 800px; margin: 80px auto 40px; padding: 0 20px; }
+        .article-header { margin-bottom: 40px; }
+        .article-header h1 { font-size: 32px; font-weight: 700; color: #1a1a2e; line-height: 1.3; margin-bottom: 16px; }
+        .article-meta { font-size: 13px; color: #999; display: flex; gap: 16px; flex-wrap: wrap; }
+        .article-body { font-size: 16px; line-height: 1.8; color: #333; }
+        .article-body h2 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #f0f2f5; }
+        .article-body h3 { font-size: 20px; font-weight: 600; color: #333; margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 16px; }
+        .article-body ul, .article-body ol { margin: 12px 0 20px 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .article-body table th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+        .article-body table td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; }
+        .article-body table tr:nth-child(even) td { background: #f9fafb; }
+        .article-cta { background: #0f3460; color: #fff; padding: 32px; border-radius: 12px; text-align: center; margin: 40px 0; }
+        .article-cta h3 { color: #fff; margin-bottom: 12px; font-size: 20px; }
+        .article-cta p { color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+        .article-cta a { display: inline-block; background: #fff; color: #0f3460; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+        .key-point { background: #f0f4ff; border-left: 4px solid #0f3460; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 24px; } .article-body { font-size: 15px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org", "@type": "Article",
+      "headline": "i5 Electric AC Compressor and Heat Pump: Range Cost on a 100 kWh Truck", "description": "i5 electric cab climate deep dive: high-voltage scroll compressor, heat pump versus PTC, HVAC draw on a 100 kWh pack, and preconditioning trade-offs.",
+      "author": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "url": "https://sagmoto-trucks.com/" },
+      "publisher": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "logo": { "@type": "ImageObject", "url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png" } },
+      "datePublished": "2026-12-04", "dateModified": "2026-12-04",
+      "mainEntityOfPage": { "@type": "WebPage", "id": "https://sagmoto-trucks.com/blog/i5-electric-ac-compressor-heat-pump-deep-dive.html" }
+    }
+    </script>
+</head>
+<body>
+<div class="e_container-2 transparent">
+    <div class="header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png" alt="SAGMOTO" class="logo-dark" loading="lazy">
+                <img src="../images/sagmoto-original/45799ffa-90f5-4dc5-8fc1-f0dd10445b52.png" alt="SAGMOTO" class="logo-light" loading="lazy">
+            </a>
+        </div>
+        <div class="mobile-toggle"><span></span><span></span><span></span></div>
+        <ul class="main-nav">
+            <li><a href="../products.html">PRODUCTS</a></li>
+            <li><a href="javascript:;">APPLICATIONS</a></li>
+            <li><a href="../service.html">SERVICES</a></li>
+            <li><a href="index.html" style="font-weight:700;color:#0f3460;">BLOG</a></li>
+            <li><a href="../news_list/81163.html">NEWS</a></li>
+            <li><a href="../about.html">ABOUT US</a></li>
+        </ul>
+    </div>
+</div>
+<div class="article-container">
+    <div class="article-header">
+        <h1>i5 Electric AC Compressor and Heat Pump: Range Cost on a 100 kWh Truck</h1>
+        <div class="article-meta"><span>2026-12-04</span><span>Product Deep Dive</span><span>10 min read</span></div>
+    </div>
+    <div class="article-body">
+<p>On a diesel truck, cabin warmth is a by-product: roughly a third of the fuel's energy leaves the engine as heat, and a fraction of that is ducted into the cab at no direct cost to the driveline. The SAGMOTO i5 has no such source. It is a 7.5 to 12 t GVW urban electric truck with a 160 kW permanent-magnet motor, a 100 kWh LFP pack, 1,050 Nm at the axle and a single-speed reduction, so every kilowatt used for cabin comfort comes out of the same battery that drives the wheels. This article looks at the electric climate system as an energy budget: how the compressor differs from a belt-driven unit, why a heat pump changes the winter equation, what a continuous HVAC load does to a multi-stop shift, and which fault signs a fleet should recognise. The focus stays on the electric compressor, heat pump and range arithmetic, not on cabin filters or blower maintenance.</p>
+
+<h2>No waste heat to borrow</h2>
+<p>The absence of engine waste heat is the single most important difference between a diesel and a battery-electric cab. In cold weather a diesel driver can warm the cab within minutes using heat that would otherwise be rejected to the atmosphere. An electric truck must generate that heat electrically, and it must do so while the battery is also supplying traction. The consequence is not just a line in an energy table: heating can compete with range on the very days when range is already reduced by lower battery efficiency, higher rolling resistance and denser air. In hot weather the reverse applies, with cooling load rising at the same time that the battery itself needs thermal management. Understanding this coupling is the first step in specifying an electric truck for a particular climate rather than assuming that a rated pack size will deliver the same kilometres in every season.</p>
+
+<h2>Belt-driven versus high-voltage scroll compressor</h2>
+<p>A conventional compressor is bolted to the engine and driven by a belt. It runs only when the engine runs, and its speed is tied to engine rpm through a fixed pulley ratio, so cooling output at a traffic stop is limited unless the engine is kept idling. The i5 uses a high-voltage electric scroll compressor connected to the traction battery through its own inverter. An electric motor spins a scrolling member against a fixed one, compressing refrigerant without the reciprocating pistons of a traditional unit. Because it is independent of a drive belt and not tied to a shaft speed, it can run fast at a standstill and slow down when the cabin is satisfied. That matters in urban delivery, where a large share of the shift is spent stationary at doorways and loading bays.</p>
+
+<h2>PTC resistive heating and the heat pump</h2>
+<p>Resistive heating is straightforward: current passes through a ceramic positive-temperature-coefficient element and essentially every watt becomes heat. That gives a coefficient of performance near one, which is easy to understand but expensive in battery terms. A reversible heat pump moves heat rather than making it. In cooling mode it behaves like an air conditioner; in heating mode the refrigerant cycle is reversed so the outside unit absorbs heat from ambient air and the cabin condenser releases it inside. Even in mild cold there is useful energy in ambient air, so a heat pump can deliver two or more units of heat for each unit of electricity consumed. The coefficient falls as outside temperature drops and defrost cycles increase, which is why a cold-climate package often combines a heat pump with a resistive backup.</p>
+
+<h2>Reading the coefficient of performance</h2>
+<p>Coefficient of performance, usually written as COP, is the ratio of heat delivered to electrical energy consumed. A resistance heater has a COP of about one by definition. A heat pump in mild conditions may achieve a COP between two and four, depending on temperature difference, humidity and compressor speed; these are indicative figures rather than guaranteed ratings, and the actual value should be confirmed for the unit offered. The practical implication is large. Raising a cabin by a given number of degrees with a COP of three costs roughly a third of the energy of doing it with resistive elements. As outside temperature falls, the temperature lift grows and the compressor works harder, so the advantage narrows. Fleet buyers should ask for cold-weather performance data rather than a single headline COP measured in comfortable conditions.</p>
+
+<table>
+<tr><th>HVAC mode</th><th>Typical electrical draw</th><th>Indicative range impact on 100 kWh</th></tr>
+<tr><td>Cooling, moderate ambient</td><td>1-3 kW cyclic</td><td>A few percent over an eight-hour shift</td></tr>
+<tr><td>Cooling, hot ambient with battery cooling</td><td>3-5 kW sustained</td><td>Noticeable, especially on slow urban routes</td></tr>
+<tr><td>Heat pump heating, mild cold</td><td>1-3 kW with a COP above one</td><td>Moderate, well below resistive heating</td></tr>
+<tr><td>Resistive heating only</td><td>3-6 kW, often near continuous</td><td>Significant reduction in cold weather</td></tr>
+<tr><td>Cabin preconditioning while plugged in</td><td>Drawn from the grid, not the pack</td><td>Pack largely preserved for the shift</td></tr>
+</table>
+
+<div class="key-point"><strong>Key point:</strong> HVAC energy is drawn from the same pack as traction. A kilowatt spent warming the cab is a kilowatt unavailable to the motor, which is why preconditioning while connected to the charger is the cheapest heat a fleet can buy.</div>
+
+<h2>The 100 kWh budget over an eight-hour shift</h2>
+<p>The arithmetic is worth doing plainly. An urban delivery truck moving at low average speed may draw something like 15 to 25 kW at the wheels over a shift, depending on payload, stop frequency and terrain; these are industry estimates, not figures for any particular route. A climate system running at an average of 2 to 4 kW adds roughly a tenth to a fifth of that traction demand. Over eight hours, the HVAC contribution can be measured in several kilowatt-hours out of the 100 kWh available, which is enough to change whether the truck completes the route without a top-up. The effect is largest on slow, stop-heavy rounds where the motor is using relatively little energy but the compressor keeps cycling.</p>
+
+<h2>High-voltage interlock and the DC/DC supply</h2>
+<p>The compressor sits on the high-voltage network, not the 12-volt auxiliary system. It is connected through a dedicated inverter that controls motor speed and receives power through contactors protected by an interlock loop. That loop confirms that service disconnects and access panels are closed before high voltage is enabled, and it removes power immediately if a connector is opened. A fault in the interlock can disable cooling entirely, so a complaint of no cold air may be an electrical safety response rather than a refrigerant problem. The 12-volt side still matters: control electronics, the cabin fan and the actuators on the refrigerant valves are supplied through a DC/DC converter from the traction pack. Diagnosis therefore begins by separating the high-voltage power stage from the low-voltage controls.</p>
+
+<h2>Sharing the condenser with the battery loop</h2>
+<p>On an electric truck the cabin and the battery often share hardware. A refrigerant circuit may cool the cabin evaporator and, through a chiller or a shared condenser, remove heat from the battery coolant loop as well. On a hot day with a fast charge or a demanding urban route, the battery may need cooling at the same moment the driver asks for a cold cab. The control strategy decides which demand takes priority and how compressor speed is divided between the two branches. Fleet managers should understand that a hot-weather range shortfall may be partly battery thermal management rather than cabin comfort.</p>
+
+<h2>Preconditioning while plugged in</h2>
+<p>The cheapest heating and cooling energy is energy that never leaves the battery. When the i5 is connected to a depot charger before a shift, the cab and, on many configurations, the battery can be brought to temperature from the grid while the vehicle is stationary. The truck then starts with a comfortable cabin and a pack in its efficient temperature band, so the compressor has only to maintain conditions rather than make a large initial change. This is particularly valuable on early-morning routes in cold climates, where the first hour of a shift otherwise carries the highest heating penalty. Depot planning should therefore include charge points that allow a preconditioning window, and drivers should be trained to use it. A truck that leaves the yard already conditioned can complete a route that the same truck would struggle with from a cold start.</p>
+
+<h2>Humidity, demisting and cycling duty</h2>
+<p>Cooling a cabin also removes moisture, and that has an energy cost of its own. In humid tropical markets and in cold-wet climates, the windscreen demands continuous demisting, which may require the compressor to run even when the air temperature is acceptable. Reheating dehumidified air adds a further load in winter. Urban duty keeps the system cycling: every door opening at a delivery stop exchanges conditioned air for outside air, and the compressor responds with another burst of work. A route with sixty stops imposes a very different climate load from a single long delivery, even at the same ambient temperature. When a fleet models range, it should account for the number of stops and the local humidity rather than relying on an average figure from a different climate.</p>
+
+<table>
+<tr><th>Operating condition</th><th>Thermal strategy</th><th>Trade-off to confirm</th></tr>
+<tr><td>Cold morning start in a mild climate</td><td>Heat pump with grid preconditioning</td><td>Comfort against the size of the depot charging window</td></tr>
+<tr><td>Severe cold with defrost demand</td><td>Heat pump backed by resistive elements</td><td>Rapid warmth against a substantial energy penalty</td></tr>
+<tr><td>Hot, humid urban route</td><td>Compressor cooling with dehumidification</td><td>Cab comfort against battery cooling capacity</td></tr>
+<tr><td>Many short stops per shift</td><td>Recirculation and fast recovery after door opening</td><td>Driver settings against compressor cycling losses</td></tr>
+<tr><td>Fast charge in high ambient heat</td><td>Battery loop prioritised during the charge</td><td>Charge speed against thermal headroom</td></tr>
+</table>
+
+<div class="key-point"><strong>Key point:</strong> A heat pump lowers the cost of heating only while ambient conditions remain favourable. In severe cold or heavy humidity, resistive backup and defrost consume energy, so model the local climate rather than a catalogue COP.</div>
+
+<h2>Fault signs and what a fleet should model</h2>
+<p>The warning signs of a developing climate fault are recognisable once separated from ordinary performance. A high-voltage isolation fault may disable the compressor as a safety response and will be reported on the instrument cluster. Reduced cooling with the fan running normally points toward refrigerant charge, a valve fault or a compressor that is being held at low speed by a control limit. Over-current trips suggest a compressor working against excessive head pressure, often caused by a blocked condenser or an overloaded shared thermal loop. Before specifying a cold-climate package, a fleet should model the number of shifts per day, the ambient temperature range, humidity, the available charging window and the acceptable range margin. Those inputs determine whether a heat pump alone is enough or whether resistive backup and a larger battery allocation are justified.</p>
+
+<p>The electric climate system is an energy decision as much as a comfort feature. Buyers comparing urban electric chassis can review the <a href="../new-energy.html">SAGMOTO new energy electric trucks</a> range while setting that budget against their own routes.</p>
+    </div>
+    <div class="article-cta">
+        <h3>Working out electric truck range in a difficult climate?</h3>
+        <p>Send us your ambient temperature range, shift pattern, stop count and depot charging window. We will reply with the climate specification and the energy assumptions that fit your operation.</p>
+        <a href="https://wa.me/8615319431311">Chat on WhatsApp</a>
+    </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-main">
+            <div class="footer-col"><h3>PRODUCTS</h3><ul><li><a href="../products.html?cat=light">Light Duty</a></li><li><a href="../products.html?cat=medium">Medium Duty</a></li><li><a href="../products.html?cat=heavy">Heavy Duty</a></li><li><a href="../products.html?cat=offroad">Off-road</a></li></ul></div>
+            <div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="index.html">Blog</a></li><li><a href="../news_list/81163.html">News</a></li><li><a href="../video_list.html">Videos</a></li></ul></div>
+            <div class="footer-col footer-contact"><h3>CONTACT US</h3><p class="hotline-number">+86 15319431311</p><p class="footer-email">sales@fenghan-trade.com</p></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copyright"><p>&copy;2026 Shaanxi Fenghan Trading Co., Ltd</p><p style="margin-top:6px;font-size:12px;">&#127760; Our Network: <a href="https://fenghan-trade.com/" target="_blank" rel="noopener" style="color:#C89B3C;">Fenghan Trade (SHACMAN/SAGMOTO)</a> &middot; <a href="https://dongfengevtrucks.com/" target="_blank" rel="noopener" style="color:#C89B3C;">EV Trucks — Dongfeng Electric</a></p></div></div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/whatsapp-float.js" async></script>
+</body>
+</html>
