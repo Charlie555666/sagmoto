@@ -2,11 +2,31 @@
  * WhatsApp Floating Button — SAGMOTO Website
  * Injects a WhatsApp chat bubble at bottom-right of every page.
  * Phone: +86 15319431311 (Fenghan Trading / SAGMOTO Sales)
- * Version: 2026-07-08
+ * Version: 2026-12-04 (+GA4 询盘点击追踪)
  */
 (function() {
     if (window.__sagmotoWAInjected) return;
     window.__sagmotoWAInjected = 1;
+
+    // --- GA4 询盘追踪：WhatsApp / 邮件点击都记事件 ---
+    function trackContact(method, location) {
+        try {
+            if (typeof gtag === 'function') {
+                gtag('event', 'contact_click', {
+                    method: method,
+                    location: location,
+                    page_path: location.pathname
+                });
+            }
+        } catch (e) {}
+    }
+    // 全局委托监听：页面上所有 wa.me / api.whatsapp.com / mailto 链接
+    document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!a || !a.href) return;
+        if (/wa\.me|api\.whatsapp\.com/.test(a.href)) trackContact('whatsapp', a.classList.contains('wa-float') ? 'float' : 'inline');
+        else if (/^mailto:/i.test(a.href)) trackContact('email', 'inline');
+    }, true);
 
     // Inject CSS
     var style = document.createElement('style');
