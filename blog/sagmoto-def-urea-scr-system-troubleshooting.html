@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DEF is 32.5% high-purity urea; a Euro V/VI SAGMOTO uses 3-5% of diesel volume. Learn SCR faults, derate causes, storage limits and fixes for X3s, X6s and E1st.">
+    <meta name="keywords" content="SAGMOTO DEF system, urea SCR troubleshooting truck, AdBlue consumption, SCR NOx sensor fault, diesel exhaust fluid storage">
+    <meta property="og:title" content="SAGMOTO DEF / Urea (SCR) System Guide">
+    <meta property="og:description" content="DEF is 32.5% high-purity urea; a Euro V/VI SAGMOTO uses 3-5% of diesel volume. Learn SCR faults, derate causes, storage limits and fixes for X3s, X6s and E1st.">
+    <meta property="og:image" content="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="geo.region" content="CN"/>
+    <meta name="geo.placename" content="Xi'an, Shaanxi, China"/>
+    <meta name="geo.position" content="34.3416;108.9398"/>
+    <link rel="canonical" href="https://sagmoto-trucks.com/blog/sagmoto-def-urea-scr-system-troubleshooting.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="icon" href="https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <title>SAGMOTO DEF / Urea (SCR) System Guide | SAGMOTO Blog</title>
+    <style>
+        .article-container { max-width: 800px; margin: 80px auto 40px; padding: 0 20px; }
+        .article-header { margin-bottom: 40px; }
+        .article-header h1 { font-size: 32px; font-weight: 700; color: #1a1a2e; line-height: 1.3; margin-bottom: 16px; }
+        .article-meta { font-size: 13px; color: #999; display: flex; gap: 16px; flex-wrap: wrap; }
+        .article-body { font-size: 16px; line-height: 1.8; color: #333; }
+        .article-body h2 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #f0f2f5; }
+        .article-body h3 { font-size: 20px; font-weight: 600; color: #333; margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 16px; }
+        .article-body ul, .article-body ol { margin: 12px 0 20px 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .article-body table th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+        .article-body table td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; }
+        .article-body table tr:nth-child(even) td { background: #f9fafb; }
+        .article-cta { background: #0f3460; color: #fff; padding: 32px; border-radius: 12px; text-align: center; margin: 40px 0; }
+        .article-cta h3 { color: #fff; margin-bottom: 12px; font-size: 20px; }
+        .article-cta p { color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+        .article-cta a { display: inline-block; background: #fff; color: #0f3460; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+        .key-point { background: #f0f4ff; border-left: 4px solid #0f3460; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 24px; } .article-body { font-size: 15px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SAGMOTO DEF / Urea (SCR) System: How It Works and How to Troubleshoot It",
+  "description": "DEF is 32.5% high-purity urea; a Euro V/VI SAGMOTO uses 3-5% of diesel volume. Learn SCR faults, derate causes, storage limits and fixes for X3s, X6s and E1st.",
+  "author": {
+    "@type": "Organization",
+    "name": "Shaanxi Fenghan Trading Co., Ltd.",
+    "url": "https://sagmoto-trucks.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Shaanxi Fenghan Trading Co., Ltd.",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023032811535752050/cms/image/7c996f42-7545-43cf-b326-fff928aa4f57.png"
+    }
+  },
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "id": "https://sagmoto-trucks.com/blog/sagmoto-def-urea-scr-system-troubleshooting.html"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is DEF made of?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 32.5% solution of high-purity urea in deionised water. It is not the same as agricultural urea and must not be diluted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I run the DEF tank dry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ECU first reduces engine torque and displays a countdown; if the tank is still empty, the truck may enter a no-start condition until DEF is added."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put DEF in the fuel tank?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DEF in the fuel system is a major contamination event requiring tank draining and component replacement. Use a dedicated funnel and labelled container."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much DEF should I budget per truck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plan on 3–5% of diesel consumption, roughly 1 litre of DEF per 20–35 litres of fuel in typical heavy-truck duty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does cold weather affect DEF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. DEF freezes around –11 °C. Heated tanks and lines are specified for cold markets, and the system thaws before full dosing resumes."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+<div class="e_container-2 transparent">
+    <div class="header-inner">
+        <div class="logo-area">
+            <a href="../index.html">
+                <img src="../images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png" alt="SAGMOTO" class="logo-dark" loading="lazy">
+                <img src="../images/sagmoto-original/45799ffa-90f5-4dc5-8fc1-f0dd10445b52.png" alt="SAGMOTO" class="logo-light" loading="lazy">
+            </a>
+        </div>
+        <div class="mobile-toggle"><span></span><span></span><span></span></div>
+        <ul class="main-nav">
+            <li><a href="../products.html">PRODUCTS</a></li>
+            <li><a href="javascript:;">APPLICATIONS</a></li>
+            <li><a href="../service.html">SERVICES</a></li>
+            <li><a href="index.html" style="font-weight:700;color:#0f3460;">BLOG</a></li>
+            <li><a href="../news_list/81163.html">NEWS</a></li>
+            <li><a href="../about.html">ABOUT US</a></li>
+        </ul>
+    </div>
+</div>
+<div class="article-container">
+    <div class="article-header">
+        <h1>SAGMOTO DEF / Urea (SCR) System: How It Works and How to Troubleshoot It</h1>
+        <div class="article-meta"><span>2026-12-16</span><span>Maintenance Deep-Dive</span><span>8 min read</span></div>
+    </div>
+    <div class="article-body">
+<p><strong>Quick answer:</strong> DEF (diesel exhaust fluid) is a solution of <strong>32.5% high-purity urea in deionised water</strong>. A Euro V or Euro VI SAGMOTO — including X3s, X6s and E1st — typically consumes about <strong>3–5% of diesel volume</strong>, roughly 1 litre of DEF per 20–35 litres of fuel. Letting the tank run dry triggers a torque derate and, eventually, a no-start condition; putting DEF in the fuel tank or adding water causes expensive damage. Store DEF below 30 °C, keep the cap sealed, and never top up with anything other than certified fluid.</p>
+
+<p>The SCR system is simple in principle but unforgiving in practice. Most "engine power loss" complaints on modern trucks are actually SCR derates caused by an empty tank, a crystallised doser or a failed NOx sensor. Understanding the system turns an expensive workshop visit into a five-minute check.</p>
+
+<h2>How Does the SCR / DEF System Work?</h2>
+
+<p>Engine combustion produces nitrogen oxides (NOx). The SCR catalyst converts NOx into harmless nitrogen and water, but it needs a reductant: DEF. A metering pump sprays fine droplets of DEF into the hot exhaust upstream of the catalyst, where the urea breaks down into ammonia and reacts with NOx. Sensors before and after the catalyst measure NOx and tell the ECU whether the reaction is working. If the fluid is empty, contaminated, or the doser is blocked, the ECU reduces engine torque to protect the system — the dashboard shows a low-DEF warning, then a derate countdown.</p>
+
+<h2>How Much DEF Does a Truck Use?</h2>
+
+<table>
+<thead><tr><th>Duty cycle</th><th>Typical fuel use</th><th>Indicative DEF use</th><th>Ratio</th></tr></thead>
+<tbody>
+<tr><td>Long-haul, steady cruise</td><td>32 L/100 km</td><td>1.0–1.3 L/100 km</td><td>≈3–4%</td></tr>
+<tr><td>Construction / mixed duty</td><td>38 L/100 km</td><td>1.3–1.9 L/100 km</td><td>≈3.5–5%</td></tr>
+<tr><td>Mining / quarry, high load</td><td>50+ L/100 km</td><td>1.8–2.5 L/100 km</td><td>≈4–5%</td></tr>
+<tr><td>Idle-heavy operation</td><td>Low fuel, low exhaust temperature</td><td>Minimal dosing</td><td>Lower ratio, but regeneration needed</td></tr>
+</tbody>
+</table>
+
+<p>Ratios vary with engine rating, aftertreatment design and duty cycle; use the figure in your operator's manual for planning. A useful sanity check: if a truck is using more than about 6% of fuel volume as DEF, investigate a leaking doser or a sensor fault.</p>
+
+<h2>What Are the Five Most Common SCR Faults?</h2>
+
+<table>
+<thead><tr><th>Fault</th><th>Symptom</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Low DEF level / tank empty</td><td>Warning lamp, then torque derate and countdown</td><td>Refill with certified DEF; restart may need a short drive cycle</td></tr>
+<tr><td>Crystallised doser nozzle</td><td>Power loss, poor atomisation, white deposits at nozzle</td><td>Remove, clean with warm deionised water, inspect spray pattern</td></tr>
+<tr><td>NOx sensor failure</td><td>Fault code, derate, high fuel use</td><td>Test with diagnostic tool; replace sensor if out of range</td></tr>
+<tr><td>Contaminated DEF (water, diesel, additives)</td><td>Fault codes, catalyst damage, white crystals in tank</td><td>Drain and flush the tank, replace the filter, refill with certified fluid</td></tr>
+<tr><td>Blocked DEF filter / pump</td><td>Low dosing pressure fault, derate</td><td>Replace filter; check pump and lines for restriction</td></tr>
+</tbody>
+</table>
+
+<h2>How Do You Store and Handle DEF in Hot Climates?</h2>
+
+<p>DEF degrades when stored above about 30 °C for long periods and can crystallise when it freezes below about –11 °C. In hot markets, keep containers in the shade, sealed and out of direct sun; do not decant into unlabelled bottles; and use a dedicated, clean funnel. Crystallisation around the filler neck is usually a sign of spillage, not bad fluid — wipe it with a damp cloth. Never add water to "top up" a low tank: diluted DEF causes the doser to over-inject and can permanently damage the catalyst. For cold-climate fleets, use heated tanks and lines where specified, and never start a cold engine with a frozen DEF tank expecting full power.</p>
+
+<h2>Can You Remove or Bypass the SCR System?</h2>
+
+<p>No. Removing or bypassing aftertreatment is illegal in most jurisdictions, voids the engine warranty, and in many markets fails roadside emissions enforcement and vehicle registration. It also removes a system that, when maintained, costs relatively little: a typical fleet spends a few hundred dollars a year on DEF per truck, far less than the fuel saving claimed by "delete" kits. If a truck is repeatedly in derate, fix the root cause rather than disabling the system.</p>
+
+<p>Genuine dosers, sensors and filters with factory part numbers are available through the {PARTS}. Confirm the supplier through the {VERIFY} before ordering sensors, since aftermarket NOx sensors vary widely in quality. The authorization holder and data source for this guide is Shaanxi Fenghan Trading Co., Ltd. (Xi'an; USCC 91610104MACWWH682Q; SHACMAN authorization SQIDACN 28 and SAGMOTO authorization SAG-2025-201).</p>
+
+{related('Related SAGMOTO Maintenance Guides', [
+    ('X3s exhaust aftertreatment maintenance', 'x3s-exhaust-aftertreatment-maintenance.html'),
+    ('X6s AdBlue tank and SCR doser deep dive', 'x6s-adblue-tank-scr-doser-deep-dive.html'),
+    ('X5 exhaust aftertreatment maintenance', 'x5-exhaust-aftertreatment-maintenance.html'),
+    ('E1st long-haul maintenance', 'e1st-long-haul-maintenance.html'),
+])}
+
+{faq_block([
+ ('What is DEF made of?',
+  'A 32.5% solution of high-purity urea in deionised water. It is not the same as agricultural urea and must not be diluted.'),
+ ('What happens if I run the DEF tank dry?',
+  'The ECU first reduces engine torque and displays a countdown; if the tank is still empty, the truck may enter a no-start condition until DEF is added.'),
+ ('Can I put DEF in the fuel tank?',
+  'No. DEF in the fuel system is a major contamination event requiring tank draining and component replacement. Use a dedicated funnel and labelled container.'),
+ ('How much DEF should I budget per truck?',
+  'Plan on 3–5% of diesel consumption — roughly 1 litre of DEF per 20–35 litres of fuel in typical heavy-truck duty.'),
+ ('Does cold weather affect DEF?',
+  'Yes. DEF freezes around –11 °C. Heated tanks and lines are specified for cold markets, and the system thaws before full dosing resumes.'),
+])}
+    </div>
+    <div class="article-cta">
+        <h3>Need SCR sensors, dosers or filters?</h3>
+        <p>Send us your model, engine number and fault code and we will match genuine aftertreatment parts with factory part numbers. Email sales@fenghan-trade.com or chat on WhatsApp (+86 15319431311).</p>
+        <a href="https://wa.me/8615319431311">Chat on WhatsApp</a>
+    </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-main">
+            <div class="footer-col"><h3>PRODUCTS</h3><ul><li><a href="../products.html?cat=light">Light Duty</a></li><li><a href="../products.html?cat=medium">Medium Duty</a></li><li><a href="../products.html?cat=heavy">Heavy Duty</a></li><li><a href="../products.html?cat=offroad">Off-road</a></li></ul></div>
+            <div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="index.html">Blog</a></li><li><a href="../news_list/81163.html">News</a></li><li><a href="../video_list.html">Videos</a></li></ul></div>
+            <div class="footer-col footer-contact"><h3>CONTACT US</h3><p class="hotline-number">+86 15319431311</p><p class="footer-email">sales@fenghan-trade.com</p></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copyright"><p>&copy;2026 Shaanxi Fenghan Trading Co., Ltd</p><p style="margin-top:6px;font-size:12px;">&#127760; Our Network: <a href="https://fenghan-trade.com/" target="_blank" rel="noopener" style="color:#C89B3C;">Fenghan Trade (SHACMAN/SAGMOTO)</a> &middot; <a href="https://dongfengevtrucks.com/" target="_blank" rel="noopener" style="color:#C89B3C;">EV Trucks — Dongfeng Electric</a></p></div></div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/whatsapp-float.js" async></script>
+</body>
+</html>
