@@ -1,0 +1,22 @@
+[
+  {
+    "q": "What is a typical presentation period in an MT700?",
+    "a": "A typical presentation period is 15 to 21 days after the bill of lading date, although field 48 can set a longer or shorter window. For a truck shipment from China, buyers should allow enough time for the exporter to gather an inspection certificate and an original bill of lading after loading."
+  },
+  {
+    "q": "How long does a bank have to examine documents?",
+    "a": "Under UCP 600 an examining bank has a maximum of five banking days to check a presentation and decide whether it is compliant. That clock starts on the day of presentation, so a document set sent late in the week can consume most of the allowance before a discrepancy is even reported."
+  },
+  {
+    "q": "What does a discrepancy cost the seller?",
+    "a": "A discrepancy commonly triggers a bank fee of roughly 50 to 150 US dollars plus delay, while the goods may accrue port demurrage during the waiver decision. Because the applicant is not obliged to accept a waiver, a single mismatched field can leave the seller unpaid for several weeks."
+  },
+  {
+    "q": "Which MT700 fields matter most for a truck order?",
+    "a": "At least seven fields deserve close review: the applicant, beneficiary, 44E loading port, 45A goods description, 46A documents, 47A additional conditions and 48 presentation period. Together they define who is paid, what must be shipped and what evidence proves it."
+  },
+  {
+    "q": "When should a buyer pay for a confirming bank?",
+    "a": "Confirmation is worth considering when the issuing bank is in a market with currency controls or elevated country risk, with a commission often near 0.5 to 2 percent of the credit value. The buyer should weigh that cost against the certainty of a second bank undertaking to pay a complying presentation."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "q": "What does EXW actually require the buyer to do?",
+    "a": "EXW places the entire export burden on the buyer, who must collect the truck at the SAGMOTO plant gate, arrange Chinese export clearance, and pay all freight from Xi'an onward. The factory price looks lowest, but the buyer absorbs inland haul, export paperwork, ocean freight, and insurance, so only experienced importers with a China freight forwarder should accept it. New importers rarely save money once those costs are added."
+  },
+  {
+    "q": "Is CIF enough to cover import duty at my port?",
+    "a": "CIF covers freight and marine insurance to your destination port but never the import duty, which typically runs 5 to 25 percent depending on your country's tariff line for complete trucks. The buyer must still clear customs and pay duty and local handling at arrival. Budget the duty separately from the CIF quote so the landed cost is realistic before you commit."
+  },
+  {
+    "q": "Which Incoterm should a first-time importer choose?",
+    "a": "First-time importers should choose CIF or CIF-plus because the seller handles freight and insurance, leaving only destination clearance and duty for the buyer to manage. This removes the Chinese export steps most likely to cause delay for a newcomer. FOB or EXW only make sense once the buyer has a trusted forwarder and understands the export process."
+  },
+  {
+    "q": "Do ro-ro and container shipping change who pays what?",
+    "a": "Ro-ro and container shipping use the same Incoterm cost split but differ in handling fees, with ro-ro charging a per-unit terminal fee and container shipping adding a devanning cost at roughly 200 to 600 dollars per box. The Incoterm still decides whether the seller or buyer pays that fee; the method only changes how large the fee is. Whole trucks suit ro-ro, while kits suit containers."
+  },
+  {
+    "q": "Can the seller arrange final delivery to my warehouse?",
+    "a": "Only DAP or DDP puts delivery to your named place in the seller's scope, with DAP excluding import duty and DDP including it, so choose DAP when you want to clear customs yourself. DDP is uncommon for complete trucks because it forces the exporter to manage foreign tax law. State the named place precisely in the contract to avoid a dispute over where delivery ends."
+  }
+]

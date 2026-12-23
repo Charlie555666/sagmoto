@@ -1,0 +1,22 @@
+[
+  {
+    "q": "Is a CE mark enough to register a truck in Europe?",
+    "a": "No, a CE mark alone cannot register a complete truck in Europe, because whole-vehicle approval is granted under the EU type approval framework and its 2018 rules, not through CE self-declaration. A buyer needs a valid type approval or a recognised national approval before registration. A four-digit notified body number on a component paper does not replace that approval."
+  },
+  {
+    "q": "How do I check a notified body number?",
+    "a": "Check the notified body number in the European Commission public database, where a genuine four-digit code maps to a named organisation, and confirm the body is designated for your directive within 5 to 10 working days. A certificate whose number is not listed is worthless."
+  },
+  {
+    "q": "What should an exporter give me instead of a CE certificate?",
+    "a": "Ask for a certificate of conformity to your market, a type approval or national homologation where required, component e-mark numbers, and an EPA certificate of conformity for the United States, supplied within about 5 to 10 working days. These documents are specific and verifiable, unlike a generic CE sheet that covers no whole vehicle."
+  },
+  {
+    "q": "Do I need an e-mark for a truck engine?",
+    "a": "An e-mark applies to regulated components such as lamps, brakes, tyres, and glazing under UNECE rules, not to a complete engine or truck, and its E-code identifies the approving country by a 1 to 3 digit number. Ask for e-marks on the relevant components and keep them separate from the EPA emissions certificate for the engine."
+  },
+  {
+    "q": "How do I confirm the exporter is genuine?",
+    "a": "Confirm the invoice issuer against the authorized distributor list before paying a deposit, which is commonly 20 to 30 percent of the truck value, and make sure the certificate holder matches. A genuine exporter answers document requests within days, while a weak one delays or redirects the conversation toward faster payment."
+  }
+]
