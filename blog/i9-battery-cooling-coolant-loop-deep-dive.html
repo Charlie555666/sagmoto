@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SAGMOTO i9 battery cooling loop guide: coolant circuit, chiller and heat pump operation, glycol mix and thermal management for 600V and 800V electric fleets.">
+    <meta name="keywords" content="SAGMOTO i9 battery cooling, electric truck coolant loop, LFP battery thermal management, i9 heat pump, chiller circuit, 600V 800V electric truck">
+    <meta property="og:title" content="SAGMOTO i9 Deep Dive: Battery Cooling Loop and Coolant Circuit Engineering">
+    <meta property="og:description" content="SAGMOTO i9 battery cooling loop guide: coolant circuit, chiller and heat pump operation, glycol mix and thermal management for 600V and 800V electric fleets.">
+    <meta property="og:image" content="https://sagmoto-trucks.com/images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="geo.region" content="CN"/>
+    <meta name="geo.placename" content="Xi'an, Shaanxi, China"/>
+    <meta name="geo.position" content="34.3416;108.9398"/>
+    <link rel="canonical" href="https://sagmoto-trucks.com/blog/i9-battery-cooling-coolant-loop-deep-dive.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/app-pages.css?v=20261223">
+    <link rel="icon" href="../images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png">
+    <title>SAGMOTO i9 Deep Dive: Battery Cooling Loop and Coolant Circuit Engineering | SAGMOTO Blog</title>
+    <style>
+        .article-container { max-width: 800px; margin: 80px auto 40px; padding: 0 20px; }
+        .article-header { margin-bottom: 40px; }
+        .article-header h1 { font-size: 32px; font-weight: 700; color: #1a1a2e; line-height: 1.3; margin-bottom: 16px; }
+        .article-meta { font-size: 13px; color: #999; display: flex; gap: 16px; flex-wrap: wrap; }
+        .article-body { font-size: 16px; line-height: 1.8; color: #333; }
+        .article-body h2 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #f0f2d5; }
+        .article-body h3 { font-size: 20px; font-weight: 600; color: #333; margin: 28px 0 12px; }
+        .article-body p { margin-bottom: 16px; }
+        .article-body ul, .article-body ol { margin: 12px 0 20px 24px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        .article-body table th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+        .article-body table td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; }
+        .article-body table tr:nth-child(even) td { background: #f9fafb; }
+        .article-cta { background: #0f3460; color: #fff; padding: 32px; border-radius: 12px; text-align: center; margin: 40px 0; }
+        .article-cta h3 { color: #fff; margin-bottom: 12px; font-size: 20px; }
+        .article-cta p { color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+        .article-cta a { display: inline-block; background: #fff; color: #0f3460; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+        .key-point { background: #f0f4ff; border-left: 4px solid #0f3460; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+        @media (max-width: 768px) { .article-header h1 { font-size: 24px; } .article-body { font-size: 15px; } }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org", "@type": "Article",
+      "headline": "SAGMOTO i9 Deep Dive: Battery Cooling Loop and Coolant Circuit Engineering",
+      "description": "SAGMOTO i9 battery cooling loop guide: coolant circuit, chiller and heat pump operation, glycol mix and thermal management for 600V and 800V electric fleets.",
+      "author": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "url": "https://sagmoto-trucks.com/" },
+      "publisher": { "@type": "Organization", "name": "Shaanxi Fenghan Trading Co., Ltd.", "logo": { "@type": "ImageObject", "url": "https://sagmoto-trucks.com/images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png" } },
+      "datePublished": "2026-12-30", "dateModified": "2026-12-30",
+      "mainEntityOfPage": { "@type": "WebPage", "id": "https://sagmoto-trucks.com/blog/i9-battery-cooling-coolant-loop-deep-dive.html" }
+    }
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a href="../index.html" class="logo"><img src="../images/sagmoto-original/7c996f42-7545-43cf-b326-fff928aa4f57.png" alt="SAGMOTO" style="height:40px;"></a>
+        <nav class="main-nav"><a href="../index.html">Home</a><a href="../products.html">Products</a><a href="index.html">Blog</a><a href="../contact.html">Contact</a></nav>
+    </div>
+</header>
+
+<div class="article-container">
+    <div class="article-header">
+        <h1>SAGMOTO i9 Deep Dive: Battery Cooling Loop and Coolant Circuit Engineering</h1>
+        <div class="article-meta"><span>2026-12-30</span><span>SAGMOTO Blog</span><span>Shaanxi Fenghan Trading Co., Ltd.</span></div>
+    </div>
+    <div class="article-body">
+
+<h2>Thermal Control as the Core of Electric Truck Economics</h2>
+
+<p>On the SAGMOTO i9 new energy platform, the battery is the most expensive single assembly on the chassis, and its service life is governed less by kilometres than by temperature history. The platform spans 600V and 800V architectures with battery capacities from 200 to 800 kWh in 30 and 50 kWh steps, drawing on both CATL cells and proprietary packs. Whether configured as a bottom-swap 6x4 tractor with an LFP 512.59 kWh pack, an 8x4 electric tipper or a concrete mixer, every i9 depends on a liquid coolant loop to hold the cells inside a narrow thermal band during high-current discharge and rapid replenishment.</p>
+
+<p>A lithium iron phosphate pack delivers high cycle life and thermal stability, but it still loses charge acceptance when cold and degrades faster when held above roughly 45°C. Electric haulage compounds both extremes: sustained climb loads push discharge current high, while 400 kW and 720 kW liquid-cooled fast-charging sessions dump heat into the pack in one to two hours. The cooling circuit is therefore not an accessory. It is the subsystem that determines how many charge cycles the pack survives, how much power a truck can accept at a charging bay, and how much winter range an operator keeps.</p>
+
+<div class="key-point">The i9 thermal architecture couples a low-temperature coolant loop to the battery pack with a refrigerant circuit through a chiller and an integrated heat pump. That coupling lets the truck both cool cells under 720 kW charging and recover waste heat in winter, cutting overall vehicle power consumption by around 3 percent through heat-pump operation.</div>
+
+<h2>Layout of the Battery Coolant Loop</h2>
+
+<p>The battery loop is a sealed, electrically driven circuit separate from the diesel-style engine cooling system. An electric coolant pump circulates a water-glycol mixture through cold plates or serpentine channels integrated beneath the battery modules. Fluid leaves the pack at a temperature measured by inlet and outlet sensors, passes through a three-way proportional valve that selects cooling, heating or bypass, and returns through a chiller where refrigerant removes heat when active. A low-temperature radiator rejects heat to ambient air when conditions allow, and an expansion tank with a degassing port manages volume change and trapped air.</p>
+
+<p>Thermoelectric coupling control ties the loop to the wider vehicle thermal budget. Waste heat from the drive motor, motor control unit and e-axle can be routed toward the cabin and the battery rather than dumped overboard, while grouped electronic fan control and proportional regulation of the electric compressor trim accessory draw to actual demand. The manufacturer reports that this coordinated temperature strategy reduces total vehicle power consumption by about 1.5 percent, and a dedicated refrigerant valve island saves roughly 15 kg while cutting heating power consumption by up to 50 percent in cold operation.</p>
+
+<p>Sensor placement defines how accurately the thermal model can protect the pack. Inlet and outlet probes measure bulk coolant temperature, while module-level sensors inside the battery housing detect a local rise before it spreads through the loop. The battery management system compares readings against a target band and continuously recalculates the allowable charge and discharge current. Cell-to-cell temperature spread is as important as absolute temperature: a pack with an average of 32°C but one module at 48°C is at greater risk than a uniform pack at 38°C, because capacity fade concentrates in the hottest cells and unbalances the series string over time.</p>
+
+<h3>Core Components and Their Checks</h3>
+
+<ul>
+<li><strong>Electric coolant pump:</strong> variable-speed, commanded by the battery management system; verify flow and absence of cavitation noise.</li>
+<li><strong>Battery cold plates and manifolds:</strong> bonded to module bases; any leak or crushed channel creates a local hot cell.</li>
+<li><strong>Chiller:</strong> refrigerant-to-coolant heat exchanger that actively removes heat when ambient air is too warm.</li>
+<li><strong>Proportional three-way valve:</strong> blends bypass, radiator and chiller paths; a stuck valve causes overheating or slow warm-up.</li>
+<li><strong>Inlet, outlet and module temperature sensors:</strong> feed the BMS thermal model that gates charge and discharge current.</li>
+</ul>
+
+<h2>Why Coolant Chemistry Matters on a High-Voltage Pack</h2>
+
+<p>Battery coolant is not ordinary radiator fluid. Because the loop runs in proximity to high-voltage busbars and pack internals, the mixture must stay low in electrical conductivity to avoid creating a leakage path if a seal ever weeps. A inhibited ethylene-glycol blend, typically near 50 percent concentration, provides freeze protection down to the temperatures validated for extreme-cold operation at minus 30°C, where the i9 achieved a 100 percent first-attempt cold-start success rate. The inhibitor package protects aluminium cold plates and mixed metals from corrosion, and the pH must be checked at service intervals because degradation of the additives raises conductivity and attacks soldered joints.</p>
+
+<p>Topping up with tap water or a generic automotive coolant is a false economy. Minerals raise conductivity, and incompatible inhibitors can precipitate and block narrow cold-plate passages, producing a hot spot that no inlet sensor sees until a cell derates. Fleets should stock only the specified low-conductivity coolant, handle it with clean containers, and test conductivity with a meter at each scheduled inspection rather than judging by colour. The battery and motor protection rating of IP68 protects against external water and dust ingress, but it does not excuse a leaking internal loop.</p>
+
+<table>
+<thead><tr><th>Circuit Element</th><th>Function</th><th>Service Verification</th></tr></thead>
+<tbody>
+<tr><td>Electric coolant pump</td><td>Circulates glycol through cold plates</td><td>Command sweep, flow and current draw check</td></tr>
+<tr><td>Cold plates and manifold</td><td>Transfers cell heat into the loop</td><td>Pressure test and cell-to-cell temperature spread</td></tr>
+<tr><td>Chiller and valve island</td><td>Active cooling and heating mode switching</td><td>Refrigerant pressure and valve position check</td></tr>
+<tr><td>Integrated heat pump</td><td>Recovers subsystem waste heat in cold weather</td><td>Winter warm-up rate and cabin heating draw</td></tr>
+<tr><td>Expansion tank and sensors</td><td>Degassing and thermal feedback to BMS</td><td>Level, conductivity and sensor plausibility</td></tr>
+</tbody>
+</table>
+
+<h2>Charging, Battery Swap and Thermal Preconditioning</h2>
+
+<p>Fast charging is the severest thermal event in an electric truck's day. The platform supports 400 kW rapid charging at up to 300 A input current, filling a pack in one to two hours, and 720 kW liquid-cooled ultra-fast charging with dual guns drawing up to 2,200 A at peak power. At those currents, cell internal resistance converts a significant share of input energy into heat that the coolant loop must remove continuously. The BMS limits charge rate if pack temperature or cell spread moves outside its window, so a truck arriving with a hot battery may charge far slower than the station rating until the chiller brings it back into range.</p>
+
+<p>Preconditioning is the operational answer. Depot software can bring the pack to its ideal starting temperature before a scheduled fast-charge window, using the heat pump in cold climates and active cooling in summer, which shortens the time at high power and reduces thermal stress. For bottom battery swap operations, where a full pack exchange takes about five minutes, the depot charger carries the thermal burden rather than the truck. Operators should still monitor the temperature state of swapped packs, because a pack returned from a high-load route needs a cooling period before it can accept a rapid recharge without accelerated ageing.</p>
+
+<h3>Cold-Weather Operation</h3>
+
+<p>Winter range loss is driven by two effects: higher internal resistance in cold cells and cabin heating demand that would otherwise come from the traction battery. The integrated heat pump addresses both by recovering waste heat across vehicle subsystems, cutting heating power consumption sharply and protecting charge acceptance on cold mornings. Unlike a simple positive-temperature-coefficient heater, a heat pump moves heat rather than generating it directly, so its benefit grows as ambient temperature falls, provided the coolant loop is filled with the correct freeze-rated mixture and the valve island shifts cleanly between heating and cooling modes.</p>
+
+<h2>Diagnostics, Safety and Fleet Maintenance</h2>
+
+<p>Thermal faults rarely begin with a dramatic leak. They start as a gradual rise in cell-to-cell temperature spread, a longer charge time at the same station, or a derate message on a sustained grade. The BMS logs inlet and outlet temperatures, pump speed, valve position and coolant flow plausibility, and the platform's big-data diagnostics support remote pre-diagnosis of faults before a truck reaches a workshop. Fleet managers should track charge-curve duration and reported pack temperature as key performance indicators, because a trend toward slower charging usually appears weeks before a hard fault code.</p>
+
+<ol>
+<li><strong>Check coolant level and conductivity</strong> at scheduled service with the system cold and depressurised, using only specified low-conductivity fluid.</li>
+<li><strong>Command the pump and proportional valve</strong> through a diagnostic scan and confirm temperature response at the pack outlet.</li>
+<li><strong>Pressure-test the loop</strong> and inspect quick-connect couplings, manifold seals and cold-plate joints for seepage.</li>
+<li><strong>Review cell temperature spread</strong> from BMS logs during a loaded drive and a fast-charge session; investigate any growing outlier.</li>
+<li><strong>Bleed air after any coolant service</strong> using the specified vacuum-fill procedure, since an air pocket in a cold plate can overheat a module silently.</li>
+</ol>
+
+<div class="key-point">High-voltage work on the coolant loop requires the prescribed power-off and isolation procedure. The platform uses intelligent high-voltage power-off protection and isolated wiring, but any intervention on pump, chiller or pack manifolds must follow lockout and insulated-tool rules.</div>
+
+<p>Service intervals should be keyed to operating climate and charging intensity rather than mileage alone. A tractor running 720 kW charging several times a day in a hot port environment stresses the chiller and coolant far more than a municipal sanitation truck charging slowly overnight. Fleets evaluating how the i9 fits alongside other electric models can review the <a href="../new-energy.html">SAGMOTO new energy electric trucks</a> range when matching battery capacity and replenishment method to route length and depot infrastructure.</p>
+
+<p>Fleet-level data makes the coolant loop manageable at scale. Recording coolant conductivity, pump current draw, worst-case cell spread and average fast-charge duration for each truck creates a baseline that flags a developing thermal fault long before a roadside derate. A pack that consistently needs ten extra minutes to reach full charge at the same depot station, or a tractor whose chiller runs continuously on mild days, is signalling a valve, pump or refrigerant issue worth investigating in the workshop. On a platform where the manufacturer quotes a 30 to 50 percent total cost of ownership reduction against diesel, protecting charge acceptance and pack life through disciplined thermal service is what preserves that advantage over the full fleet cycle.</p>
+
+<h2>Conclusion</h2>
+
+<p>The i9 battery cooling loop is a precision thermal control system built around a low-conductivity glycol circuit, an electric pump, a chiller and an integrated heat pump. It protects a 200 to 800 kWh battery across 600V and 800V platforms, enables 400 kW and 720 kW charging, and recovers waste heat to defend winter range. Keeping coolant chemistry clean, bleeding air properly and trending cell temperature spread turns thermal management into a predictable maintenance item and protects the total cost of ownership advantage that makes electric haulage viable. Shaanxi Fenghan Trading provides i9 thermal-system documentation, specified consumables and technician guidance for export electric fleets.</p>
+
+    </div>
+    <div class="article-cta">
+        <h3>Request SAGMOTO i9 Thermal System Documentation</h3>
+        <p>Shaanxi Fenghan Trading supplies SAGMOTO i9 electric truck specifications, battery coolant service guidance and parts support for new energy fleet operators.</p>
+        <a href="https://wa.me/8615319431311?text=Hello%2C%20I%20need%20SAGMOTO%20i9%20battery%20cooling%20system%20information">WhatsApp +86 15319431311</a>
+    </div>
+</div>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-main">
+            <div class="footer-col"><h3>PRODUCTS</h3><ul><li><a href="../products.html?cat=light">Light Duty</a></li><li><a href="../products.html?cat=medium">Medium Duty</a></li><li><a href="../products.html?cat=heavy">Heavy Duty</a></li><li><a href="../products.html?cat=offroad">Off-road</a></li></ul></div>
+            <div class="footer-col"><h3>RESOURCES</h3><ul><li><a href="index.html">Blog</a></li><li><a href="../news_list/81163.html">News</a></li><li><a href="../video_list.html">Videos</a></li></ul></div>
+            <div class="footer-col footer-contact"><h3>CONTACT US</h3><p class="hotline-number">+86 15319431311</p><p class="footer-email">sales@fenghan-trade.com</p></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copyright"><p>&copy;2026 Shaanxi Fenghan Trading Co., Ltd</p><p style="margin-top:6px;font-size:12px;">🌐 Our Network: <a href="https://fenghan-trade.com/" target="_blank" rel="noopener" style="color:#C89B3C;">Fenghan Trade (SHACMAN/SAGMOTO)</a> · <a href="https://dongfengevtrucks.com/" target="_blank" rel="noopener" style="color:#C89B3C;">EV Trucks — Dongfeng Electric</a></p></div></div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/whatsapp-float.js" async></script>
+</body>
+</html>
